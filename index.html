@@ -19,7 +19,7 @@
 <body>
 
     <div class="card">
-        <h2>Auto-Senders</h2>
+        <h2>Auto-Sender</h2>
         <p>Tapping the button will instantly send your GPS location to the registered number.</p>
         <button id="sendBtn" onclick="shareLocation()">SEND LOCATION NOW</button>
         <div id="status"></div>
@@ -53,8 +53,8 @@
 
                     const response = await fetch(apiUrl, {
                         method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ lat, lon })
+                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                        body: new URLSearchParams({ lat, lon })
                     });
 
                     if (response.ok) {

